@@ -42,7 +42,3 @@ enum class StudentHubThemeChoice(val id: String, val label: String) {
 
     companion object { fun fromId(id: String?) = entries.firstOrNull { it.id == id } ?: LAVENDER }
 }
-
-object ProfileValidation {
-    fun parseCents(value: String): Long? = Money.parseEuroToCents(value)
-}

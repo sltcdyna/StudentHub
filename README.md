@@ -1,164 +1,247 @@
-# 🎓 StudentHub
+# StudentHub — Documentation Officielle du Projet
 
-**StudentHub** est une application Android moderne, 100 % locale et utilisable hors ligne, conçue spécialement pour simplifier la vie quotidienne des étudiants. Elle regroupe la gestion du budget, le suivi des études, la planification des repas et la gestion des courses au sein d'une interface en français, douce, rassurante et conforme aux principes Material 3.
+StudentHub est une application Android native destinée aux étudiants, conçue pour regrouper au sein d'une interface unique et rassurante la gestion du budget, le suivi des études, la planification des repas et la gestion des courses.
 
----
-
-## 🌟 Philosophie & Engagements
-
-- **100 % Local & Confidentialité Absolue** : Aucun backend, aucun compte utilisateur, aucune collecte de données externes.
-- **Fonctionnement Hors-Ligne** : L'ensemble des fonctionnalités (budget, tâches, recettes, courses) est fonctionnel sans connexion internet.
-- **Rigueur Financière** : Tous les montants d'argent sont gérés en centimes avec le type `Long` pour éviter tout problème de précision ou d'arrondi flottant.
-- **Interface Français & Pastel** : Design Material 3 soigné avec cartes arrondies et couleurs douces adaptées à un usage quotidien.
+L'application est entièrement développée en Kotlin avec Jetpack Compose et Material 3. Elle fonctionne de manière 100 % locale, sans nécessiter de création de compte utilisateur, de serveur distant ni de collecte de données personnelles.
 
 ---
 
-## 🚀 Fonctionnalités Principales
+## Sommaire
 
-### 🏠 1. Tableau de Bord (Accueil)
-- Synthèse globale du solde disponible mensuel.
-- Affichage du budget hebdomadaire restant.
-- Liste des devoirs et projets urgents.
-- Idees de repas du jour adaptées.
-- Recommandations intelligentes et alertes de budget (dépassement de 80 % d'un plafond de catégorie).
-
-### 💰 2. Gestion du Budget (Finances)
-- **Dépenses & Revenus** : Saisie et suivi chronologique.
-- **Catégories de dépenses** : `Logement`, `Transport`, `Alimentation`, `Loisirs`, `Autres`.
-- **Sources de revenus** : `Salaire`, `APL / Aides`, `Autres revenus`.
-- **Calculs automatiques** :
-  - *Solde disponible* = Revenus du mois - Dépenses du mois.
-  - *Budget hebdomadaire* = Solde disponible / Semaines restantes dans le mois.
-- Visualisation de la répartition par catégorie et indicateurs visuels d'alerte.
-
-### 📚 3. Études & Devoirs
-- Suivi des devoirs, travaux pratiques et examens par matière.
-- Gestion des états (à faire, en cours, terminé).
-- **Rappels Automatiques** : Planification de rappels locaux la veille de l'échéance via **WorkManager**.
-- Gestion transparente du refus des permissions de notification avec message d'information (« rappels désactivés »).
-
-### 🍳 4. Planification des Repas
-- Catalogue pré-chargé de recettes économiques et adaptées aux étudiants (`recipes_catalog.json`).
-- Calcul du coût par portion (*Prix total des ingrédients / Nombre de portions*).
-- Filtrage selon le budget et le temps de préparation.
-- Ajout direct des ingrédients manquants dans la liste de courses.
-
-### 🛒 5. Liste de Courses & Scanner
-- Gestion dynamique de la liste d'achats avec estimation du panier (*Somme des prix estimatifs × quantités*).
-- **Scanner de Codes-Barres** : Intégration de **CameraX** et **ML Kit** pour scanner les produits.
-- **Recherche de Produit** : Intégration de l'API **Open Food Facts** pour l'autocomplétion des noms de produits (mode dégradé gracieux sans réseau).
-- **Finalisation des Courses** : La validation des courses enregistre automatiquement le montant total en dépense sous la catégorie `Alimentation`.
-
-### 👤 6. Profil & Préférences
-- Configuration du profil étudiant (nom, prénom, statut, budget mensuel cible).
-- Personnalisation des plafonds de dépenses par catégorie.
-- Stockage réactif via **DataStore Preferences**.
+- [Guide d'évaluation et de navigation pour l'enseignant](GUIDE_PROFESSEUR.md)
+1. [Présentation du projet](#présentation-du-projet)
+2. [Philosophie et principes fondamentaux](#philosophie-et-principes-fondamentaux)
+3. [Fonctionnalités détaillées par écran](#fonctionnalités-détaillées-par-écran)
+4. [Architecture logicielle et flux de données](#architecture-logicielle-et-flux-de-données)
+5. [Règles de calcul et rigueur financière](#règles-de-calcul-et-rigueur-financière)
+6. [Organisation des dossiers et rôle des fichiers](#organisation-des-dossiers-et-rôle-des-fichiers)
+7. [Intégrations matérielles, API et notifications](#intégrations-matérielles-api-et-notifications)
+8. [Tests unitaires et validation](#tests-unitaires-et-validation)
+9. [Prérequis, compilation et exécution](#prérequis-compilation-et-exécution)
+10. [Livrables pour l'évaluation](#livrables-pour-lévaluation)
 
 ---
 
-## 🛠️ Stack Technique & Architecture
+## Présentation du projet
 
-L'application respecte l'architecture recommandée par Android (UI -> ViewModel -> Repository -> Data Sources).
+Le projet StudentHub répond à un besoin concret d'organisation quotidienne pour les étudiants. L'application vise un niveau de finition et de stabilité proche d'une publication réelle sur le Google Play Store.
 
-- **Langage** : [Kotlin](https://kotlinlang.org/)
-- **UI Framework** : [Jetpack Compose](https://developer.android.com/jetpack/compose) avec **Material 3**
-- **Navigation** : Navigation Compose
-- **Architecture** : MVVM (Model-View-ViewModel) avec `StateFlow` et états d'UI explicites (`UiState` : Chargement, Succès, Vide, Erreur)
-- **Base de données** : [Room Database](https://developer.android.com/training/data-storage/room) pour la persistance locale
-- **Préférences** : [Jetpack DataStore](https://developer.android.com/topic/libraries/architecture/datastore) (Preferences)
-- **Injection de Dépendances** : [Hilt](https://dagger.dev/hilt/) & Container d'injection
-- **Tâches en arrière-plan** : [WorkManager](https://developer.android.com/topic/libraries/architecture/workmanager)
-- **Scanner & Vision** : [CameraX](https://developer.android.com/training/camerax) + [Google ML Kit Barcode Scanning](https://developers.google.com/ml-kit/vision/barcode-scanning)
-- **API Extérieure** : Open Food Facts API (HTTP Client Ktor/OkHttp)
+Elle combine la gestion financière personnelle, le suivi des échéances scolaires, la préparation de repas économiques et la tenue d'une liste de courses intelligente équipée d'un scanner de codes-barres.
 
 ---
 
-## 📁 Organisation du Code & Structure des Dossiers
+## Philosophie et principes fondamentaux
 
-Le code source sous `app/src/main/java/com/dyna/studenthub/` est organisé selon l'architecture recommandée par Android (**MVVM / Clean Architecture**) avec une séparation stricte des responsabilités en français :
+- **Confidentialité et fonctionnement local** : Aucune donnée personnelle ne quitte l'appareil. La base de données Room et les préférences DataStore sont stockées exclusivement en local.
+- **Fonctionnement hors ligne** : Toutes les fonctionnalités de gestion (budget, devoirs, recettes locales, liste de courses) restent pleinement opérationnelles sans connexion Internet. Les appels réseau (Open Food Facts et TheMealDB) sont optionnels et gèrent gracieusement l'absence de réseau.
+- **Rigueur financière** : Tous les montants monétaires sont manipulés en centimes sous forme d'entiers longs (`Long`) pour garantir l'absence totale d'erreurs d'arrondi associées aux nombres à virgule flottante (`Float` ou `Double`).
+- **Interface apaisante** : L'interface s'appuie sur le design system Material 3 avec des teintes pastel, des cartes arrondies et des composants accessibles.
+
+---
+
+## Fonctionnalités détaillées par écran
+
+### 1. Tableau de bord (Accueil — HomeScreen)
+- Synthèse financière globale présentant le solde disponible du mois et le budget hebdomadaire estimé.
+- Présentation dynamique du compagnon virtuel (mascotte) qui réagit selon l'état des finances et la réalisation des tâches.
+- Raccourcis d'accès rapide vers les modules Études, Budget et Repas.
+- Section dédiée aux devoirs et examens urgents prévus dans les 7 prochains jours.
+- Carte d'objectif d'épargne mensuel avec jauge de progression visuelle.
+- Bannières d'alerte automatiques déclenchées lorsqu'une catégorie de dépense dépasse 80 % de son plafond.
+
+### 2. Gestion du budget (Finances — MoneyScreen)
+- Enregistrement des opérations financières sous forme de dépenses ou de revenus.
+- Categorisation des dépenses : Logement, Transport, Alimentation, Loisirs et Autres.
+- Categorisation des revenus : Salaire, APL / Aides et Autres revenus.
+- Onglets de filtrage : Vue d'ensemble, Dépenses seules, Revenus seuls.
+- Masquage / affichage du solde pour préserver la confidentialité en public.
+- Graphique circulaire (donut chart) représentant la répartition en pourcentage des dépenses du mois par catégorie.
+- Boîte de dialogue d'ajout d'opération avec sélecteur de date localisé et validation des montants.
+
+### 3. Suivi des études (Devoirs et examens — StudiesScreen)
+- Organisation des échéances académiques par matière, titre, date et type (Devoir vs Examen).
+- Recherche textuelle par mots-clés dans les titres et matières.
+- Filtres rapides : Toutes les échéances, À faire, Terminées.
+- Planification automatique d'un rappel local par notification système la veille de l'échéance grâce à WorkManager.
+- Prise en charge explicite du refus de la permission de notification avec message d'information (« rappels désactivés ») sans altérer l'usage de l'écran.
+
+### 4. Planification des repas (MealsScreen)
+- Catalogue de recettes économiques préchargé localement dans les ressources (`recipes_catalog.json`).
+- Consultation de recettes en ligne via l'API TheMealDB avec mise en cache et gestion des erreurs de connexion.
+- Calcul automatique du coût par portion (prix total des ingrédients divisé par le nombre de portions).
+- Filtres de recettes par coût maximum par portion, temps de préparation maximum en minutes et régime alimentaire (Tout, Végétarien, Sans porc).
+- Ajout direct des ingrédients manquants d'une recette dans la liste de courses en un clic.
+
+### 5. Liste de courses et scanner (CoursesScreen)
+- Gestion réactive des articles à acheter avec coche d'accomplissement.
+- Calcul en temps réel du total estimé du panier (somme des prix unitaires × quantités).
+- Scanner de codes-barres en direct utilisant CameraX et Google ML Kit Barcode Scanning.
+- Autocomplétion automatique du nom des produits scannés via l'API Open Food Facts.
+- Saisie manuelle de secours garantie si la caméra est refusée ou en cas d'absence de réseau Internet.
+- Action de validation des courses : enregistre automatiquement le total des articles cochés en tant que dépense dans la catégorie « Alimentation » et nettoie la liste.
+
+### 6. Profil et personnalisation (ProfileScreen)
+- Configuration du prénom de l'étudiant et de son objectif d'épargne mensuel.
+- Définition sur mesure des plafonds de dépenses mensuels pour chaque catégorie.
+- Choix de la mascotte parmi 6 compagnons animaux (Chat, Chien, Lapin, Renard, Panda, Capybara) avec mise à jour intelligente du prénom par défaut.
+- Sélection parmi 6 thèmes pastel Material 3 (Lavande, Ciel, Rose, Menthe, Crème, Nuit) s'appliquant instantanément à l'ensemble de l'application et ajustant la transparence des barres système.
+- Réinitialisation des données de démonstration et sauvegarde réactive dans DataStore Preferences.
+
+---
+
+## Architecture logicielle et flux de données
+
+L'application applique les recommandations officielles Google pour le développement Android moderne (Architecture Guideline) :
 
 ```text
-com/dyna/studenthub/
-├── 💾 data/                     # 1. DONNÉES & PERSISTANCE LOCALE
-│   ├── local/
-│   │   ├── AppDatabase.kt        # Configuration de la base de données Room
-│   │   ├── Daos.kt               # Interfaces d'accès aux tables SQLite (Transaction, Task, Product)
-│   │   ├── Entities.kt           # Classes de données persistées dans la base
-│   │   ├── Converters.kt         # Convertisseurs de types pour Room
-│   │   └── Repositories.kt       # Accès réactif Flow aux données locales
-│   ├── OpenFoodFactsRepository.kt# Client pour la recherche de produits Open Food Facts
-│   └── RecipeCatalogLoader.kt   # Chargement du catalogue initial de recettes JSON
+Interface Compose (View) <---> ViewModel (UiState / StateFlow) <---> Repository <---> Room / DataStore / API
+```
+
+- **Couche UI** : Composables Jetpack Compose déclaratifs et autonomes. Ils ne contiennent aucune logique métier.
+- **Couche ViewModel** : Gestionnaires d'état exposant un `StateFlow` immuable et réactif.
+- **Couche Domain** : Classes et objets Kotlin pur regroupant les règles de calcul, validations et moteurs de recommandation sans dépendance Android.
+- **Couche Data** : Repositories centralisant la persistance SQLite (Room), les préférences (DataStore) et les requêtes HTTP.
+- **Injection de dépendances** : Dagger Hilt pour la fourniture des instances uniques (Singletons) de base de données, DAO et DataStore.
+
+---
+
+## Règles de calcul et rigueur financière
+
+- **Solde disponible du mois** = Somme des revenus du mois en cours − Somme des dépenses du mois en cours.
+- **Budget hebdomadaire** = Solde disponible du mois ÷ Nombre de semaines restantes dans le mois.
+- **Alerte de dépense** = Déclenchée dès que la somme des dépenses d'une catégorie atteint ou dépasse 80 % du plafond mensuel configuré pour cette catégorie.
+- **Coût par portion** = Somme des prix des ingrédients de la recette ÷ Nombre de portions.
+- **Total du panier de courses** = Somme pour chaque produit de (Prix unitaire estimé en centimes × Quantité).
+- **Représentation monétaire** = Tous les prix et montants sont manipulés en entiers longs (`Long`) représentant des centimes d'euros (ex: 12,50 € = 1250L).
+
+---
+
+## Organisation des dossiers et rôle des fichiers
+
+L'ensemble du projet Git est structuré depuis la racine `StudentHub/` comme suit :
+
+```text
+StudentHub/                          # RACINE DU PROJET GITHUB
 │
-├── 🧠 domain/                   # 2. LOGIQUE MÉTIER & RÈGLES DE CALCUL (Pure Kotlin)
-│   ├── Money.kt                  # Calculs financiers (Solde disponible, budget hebdomadaire)
-│   ├── HomeCalculations.kt       # Calculs d'accueil (Humeur du compagnon, alertes 80 %)
-│   ├── GroceryCalculations.kt    # Estimation du panier et conversion en dépense Alimentation
-│   ├── MealCalculations.kt       # Coût par portion et filtres de recettes
-│   ├── TaskCalculations.kt       # Filtres d'échéances et conversion de dates
-│   ├── ProfilePreferences.kt     # Clés de stockage DataStore (Mascotte, prénom, plafonds)
-│   ├── ProfileValidation.kt      # Validation des montants et saisies utilisateur
-│   ├── RecommendationEngine.kt   # Moteur de recommandation intelligente de repas
-│   └── StudentHubDestination.kt  # Définition des destinations de navigation
+├── .github/                          # Configuration GitHub & Directives Copilot
+│   └── copilot-instructions.md       # Directives d'agent GitHub Copilot
 │
-├── 🎨 ui/                       # 3. INTERFACE UTILISATEUR (Jetpack Compose & Material 3)
-│   ├── screen/
-│   │   ├── HomeScreen.kt         # Écran d'accueil (Tableau de bord & Raccourcis)
-│   │   ├── MoneyScreen.kt        # Écran de gestion du budget & Graphiques de répartition
-│   │   ├── StudiesScreen.kt      # Écran de suivi des devoirs et examens
-│   │   ├── MealsScreen.kt        # Écran des recettes et choix de plats
-│   │   ├── CoursesScreen.kt      # Écran des courses & Scanner de code-barres CameraX
-│   │   ├── ProfileScreen.kt      # Écran de profil, choix de compagnon et thèmes pastel
-│   │   ├── CompanionView.kt      # Composable d'animation et bulle du compagnon
-│   │   ├── EmptyState.kt         # Composables d'état vide personnalisé avec mascotte
-│   │   └── ThemeTextButton.kt    # Composant d'action au contraste adapté
-│   └── theme/
-│       └── Theme.kt              # Palettes de couleurs pastel Material 3 & Mode Nuit
+├── app/                              # MODULE PRINCIPAL DE L'APPLICATION ANDROID
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── assets/
+│   │   │   │   └── recipes_catalog.json # Catalogue initial de recettes JSON
+│   │   │   │
+│   │   │   ├── java/com/dyna/studenthub/ # CODE SOURCE KOTLIN DE L'APPLICATION
+│   │   │   │   ├── data/             # Couche Accès aux données & Repositories
+│   │   │   │   │   ├── local/        # Base de données Room (AppDatabase, DAOs, Entities)
+│   │   │   │   │   ├── OpenFoodFactsRepository.kt # Client API Open Food Facts
+│   │   │   │   │   ├── RecipeCatalogLoader.kt     # Chargeur de recettes JSON
+│   │   │   │   │   └── TheMealDbRepository.kt     # Client API TheMealDB
+│   │   │   │   ├── di/               # Modules d'injection de dépendances Hilt
+│   │   │   │   │   ├── DatabaseModule.kt     # Injection Room Database & DAOs
+│   │   │   │   │   ├── PreferencesModule.kt  # Injection DataStore Preferences
+│   │   │   │   │   └── StudentHubApplication.kt # Classe Application Hilt
+│   │   │   │   ├── domain/           # Logique métier pure Kotlin & Calculs
+│   │   │   │   │   ├── GroceryCalculations.kt # Calculs du panier de courses
+│   │   │   │   │   ├── HomeCalculations.kt    # Calculs d'accueil & Compagnon
+│   │   │   │   │   ├── MealCalculations.kt    # Calculs des coûts par portion
+│   │   │   │   │   ├── Money.kt               # Calculs de solde et budget hebdo
+│   │   │   │   │   ├── ProfilePreferences.kt  # Clés de stockage DataStore
+│   │   │   │   │   ├── ProfileValidation.kt   # Validation des montants
+│   │   │   │   │   ├── RecommendationEngine.kt# Suggestion intelligente de repas
+│   │   │   │   │   ├── StudentHubDestination.kt# Destinataires de navigation
+│   │   │   │   │   └── TaskCalculations.kt    # Traitement des échéances
+│   │   │   │   ├── navigation/       # Composants de navigation
+│   │   │   │   │   ├── StudentHubBottomBar.kt# Barre d'onglets Material 3
+│   │   │   │   │   └── StudentHubNavHost.kt   # Graphe de navigation Compose
+│   │   │   │   ├── notification/     # Tâches en arrière-plan WorkManager
+│   │   │   │   │   └── TaskReminderWorker.kt  # Rappels locaux la veille des devoirs
+│   │   │   │   ├── ui/               # Interface utilisateur Jetpack Compose
+│   │   │   │   │   ├── MainActivity.kt        # Activité Android principale
+│   │   │   │   │   ├── StudentHubApp.kt       # Racine Compose & Gestion thèmes
+│   │   │   │   │   ├── screen/                # Écrans Compose (Home, Money, Studies, etc.)
+│   │   │   │   │   └── theme/                 # Thème Material 3 & Mode Nuit
+│   │   │   │   └── viewmodel/        # ViewModels réactifs (StateFlow)
+│   │   │   │       ├── CoursesViewModel.kt
+│   │   │   │       ├── HomeViewModel.kt
+│   │   │   │       ├── MealsViewModel.kt
+│   │   │   │       ├── MoneyViewModel.kt
+│   │   │   │       ├── ProfileViewModel.kt
+│   │   │   │       └── StudiesViewModel.kt
+│   │   │   │
+│   │   │   ├── res/                  # RESSOURCES ANDROID (Images, XML, Thèmes)
+│   │   │   │   ├── drawable-nodpi/   # Images des mascottes animaux (Chat, Chien, etc.)
+│   │   │   │   ├── values/           # Strings, Couleurs, Thèmes XML
+│   │   │   │   └── values-night/     # Thème Nuit XML
+│   │   │   └── AndroidManifest.xml   # Manifeste de l'application Android
+│   │   │
+│   │   └── test/java/com/dyna/studenthub/ # SUITE DE 32 TESTS UNITAIRES AUTOMATISÉS
+│   │       ├── GroceryCalculationsTest.kt
+│   │       ├── HomeCalculationsTest.kt
+│   │       ├── MealCalculationsTest.kt
+│   │       ├── MoneyCalculationsTest.kt
+│   │       ├── OpenFoodFactsParserTest.kt
+│   │       ├── ProfileValidationTest.kt
+│   │       ├── RecommendationEngineTest.kt
+│   │       └── TaskCalculationsTest.kt
+│   └── build.gradle.kts             # Configuration Gradle du module app
 │
-├── ⚡ viewmodel/                # 4. GESTION DE L'ÉTAT D'ÉCRAN (MVVM StateFlow)
-│   ├── HomeViewModel.kt          # État réactif du tableau de bord et du compagnon
-│   ├── MoneyViewModel.kt         # État réactif des finances et transactions
-│   ├── StudiesViewModel.kt       # État réactif des tâches et des rappels
-│   ├── MealsViewModel.kt         # État réactif des recettes et suggestions
-│   ├── CoursesViewModel.kt       # État réactif de la liste de courses et scanner
-│   └── ProfileViewModel.kt       # État réactif des préférences, compagnon et thèmes
+├── store/                            # LIVRABLES DU STORE LISTING PLAY STORE
+│   ├── full_description.txt          # Description complète du produit
+│   ├── icon.png                      # Icône officielle de l'application (512x512 px)
+│   ├── README.md                     # Documentation du dossier store
+│   ├── short_description.txt         # Description courte (77 car., max 80)
+│   └── title.txt                     # Titre officiel de l'application
 │
-├── 🧩 di/                       # 5. INJECTION DE DÉPENDANCES (Hilt)
-│   ├── DatabaseModule.kt         # Injection des DAOs et de la base Room
-│   └── PreferencesModule.kt      # Injection de l'instance DataStore Preferences
+├── gradle/                           # WRAPPER GRADLE & VERSION CATALOG
+│   └── libs.versions.toml            # Gestionnaire centralisé des dépendances Android
 │
-├── 🧭 navigation/               # 6. NAVIGATION ET BARRE D'ONGLETS
-│   ├── StudentHubNavHost.kt      # Conteneur de navigation Jetpack Compose
-│   └── StudentHubBottomBar.kt   # Barre de navigation inférieure Material 3
-│
-└── 🔔 notification/             # 7. NOTIFICATIONS & RAPPELS SYSTÈME
-    └── TaskReminderWorker.kt     # Planification des rappels locaux la veille des devoirs (WorkManager)
+├── .gitignore                        # Règles d'exclusion Git (exclut build, secrets, caches)
+├── AGENTS.md                         # Consignes de l'agent IA de développement
+├── AI_LOG.md                         # Journal de développement IA & Bilan réflexif
+├── build.gradle.kts                  # Configuration Gradle racine
+├── gradle.properties                 # Propriétés de compilation Gradle / JVM
+├── gradlew                           # Script d'exécution Gradle Wrapper Linux/macOS
+├── gradlew.bat                       # Script d'exécution Gradle Wrapper Windows
+├── README.md                         # Documentation officielle principale du projet
+└── settings.gradle.kts               # Configuration des modules de projet Gradle
+```
 ```
 
 ---
 
-## 🧪 Tests Unitaires & Validation
+## Intégrations matérielles, API et notifications
 
-Toute la logique de calcul domaine fait l'objet de tests unitaires rigoureux situés sous `app/src/test/` :
-
-- `MoneyCalculationsTest.kt` : Calcul du solde disponible et du budget hebdo.
-- `GroceryCalculationsTest.kt` : Calcul des totaux de paniers et conversion en dépenses.
-- `MealCalculationsTest.kt` : Calcul des coûts par portion.
-- `HomeCalculationsTest.kt` : Recommandations, alertes et agrégation des données d'accueil.
-- `TaskCalculationsTest.kt` : Filtres et échéances des devoirs.
-- `RecommendationEngineTest.kt` : Moteur de suggestions adaptées au profil.
-- `OpenFoodFactsParserTest.kt` : Traitement des données d'API et cas hors ligne.
-- `ProfileValidationTest.kt` : Validation des saisies et des plafonds.
+1. **Caméra et vision (Hardware)** : Intégration de CameraX (`PreviewView`, `ProcessCameraProvider`) couplé à Google ML Kit Barcode Scanning pour l'analyse d'images en temps réel et la détection de codes EAN/UPC.
+2. **Services Web et API distantes** : Consommation de l'API REST Open Food Facts pour récupérer le nom des produits scannés, et de l'API TheMealDB pour suggérer des recettes. Gestion intégrée des cas d'absence de réseau (mode dégradé local).
+3. **Notifications planifiées** : Utilisation de WorkManager (`TaskReminderWorker`) pour planifier de façon fiable un rappel la veille de chaque devoir, même si l'application a été fermée.
 
 ---
 
-## ⚙️ Compilation & Exécution
+## Tests unitaires et validation
 
-### Prérequis
-- Android Studio Ladybug (ou version plus récente)
-- JDK 17
-- SDK Android 34 / 35
+L'ensemble de la logique métier est couverte par 32 tests unitaires automatisés situés dans le dossier `app/src/test/java/com/dyna/studenthub/` :
 
-### Commandes Gradle
+- `MoneyCalculationsTest.kt` : Validation du solde, du budget hebdomadaire et du parsing des centimes.
+- `GroceryCalculationsTest.kt` : Validation des totaux de paniers et de la conversion en dépenses Alimentation.
+- `MealCalculationsTest.kt` : Validation des calculs de coût par portion.
+- `HomeCalculationsTest.kt` : Validation de l'humeur du compagnon, des alertes 80 % et des tâches urgentes sous 7 jours.
+- `TaskCalculationsTest.kt` : Validation des filtres d'échéances et de la gestion des dates.
+- `RecommendationEngineTest.kt` : Validation des algorithmes de suggestion de repas.
+- `OpenFoodFactsParserTest.kt` : Validation de l'analyse des données de l'API et des cas sans réseau.
+- `ProfileValidationTest.kt` : Validation des saisis de plafonds et d'objectifs d'épargne.
+
+---
+
+## Prérequis, compilation et exécution
+
+### Prérequis de développement
+- Android Studio Ladybug (version 2024.2.1 ou plus récente).
+- Java Development Kit (JDK) 17.
+- SDK Android API 35 (compileSdk 37, minSdk 30).
+
+### Commandes de compilation Gradle
 
 Depuis la racine du projet :
 
@@ -167,26 +250,25 @@ Depuis la racine du projet :
   ./gradlew assembleDebug
   ```
 
-- **Lancer tous les 32 tests unitaires** :
+- **Exécuter l'ensemble des 32 tests unitaires** :
   ```bash
   ./gradlew test
   ```
 
-- **Vérifier les tests d'instrumentation (DAOs / Room)** :
+- **Installer l'application sur un appareil ou émulateur connecté** :
   ```bash
-  ./gradlew connectedCheck
+  ./gradlew installDebug
   ```
 
 ---
 
-## 📑 Documents & Livrables Évaluation Projet
+## Livrables pour l'évaluation
 
-- 🤖 **Journal Développement IA & Bilan Réflexif** : [`AI_LOG.md`](file:///home/dbezzaou/AndroidStudioProjects/StudentHub2/AI_LOG.md)
-- 📌 **Directives Agent IA** : [`AGENTS.md`](file:///home/dbezzaou/AndroidStudioProjects/StudentHub2/AGENTS.md)
-- 🛍️ **Dossier Store Listing (Play Store)** : [`store/`](file:///home/dbezzaou/AndroidStudioProjects/StudentHub2/store/) (Titre, descriptions <= 80 car., icône 512×512, captures)
-
----
-
-## 📜 Licence & Crédits
-
-Projet développé avec passion pour la communauté étudiante. 100 % open-source et respectueux de la vie privée.
+- **Directives de l'agent IA** : `AGENTS.md` et `.github/copilot-instructions.md`
+- **Journal de développement IA et bilan réflexif** : `AI_LOG.md`
+- **Dossier de présentation pour le store** : `store/`
+  - `store/title.txt` : Titre officiel
+  - `store/short_description.txt` : Description courte (77 caractères, limite à 80 max)
+  - `store/full_description.txt` : Description complète
+  - `store/icon.png` : Icône de l'application (512 × 512 px)
+  - `store/README.md` : Guide du contenu du store
