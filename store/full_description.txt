@@ -1,0 +1,12 @@
+StudentHub est l'application compagnon idéale pour tous les étudiants à la recherche d'une vie quotidienne simplifiée, sereine et organisée.
+
+100 % locale, confidentielle et utilisable hors ligne, StudentHub regroupe les fonctionnalités essentielles de la vie étudiante sans nécessiter la création d'un compte ni l'envoi de vos données personnelles sur des serveurs distants.
+
+Fonctionnalités clés :
+- 💰 Budget & Finances : Suivi automatique du solde disponible mensuel, calcul du budget hebdomadaire et alerte en cas de dépassement de 80 % d'un plafond de catégorie.
+- 📚 Études & Examens : Organisation de vos devoirs et examens par matière avec rappels système la veille de l'échéance.
+- 🍳 Planification des Repas : Catalogue de recettes économiques, calcul du coût par portion et suggestions adaptées à votre profil.
+- 🛒 Liste de Courses & Scanner : Scanner de codes-barres avec autocomplétion des produits et intégration automatique du total dans votre budget.
+- 🐾 Compagnon virtuel & Personnalisation : Choisissez votre mascotte (Chat, Chien, Lapin, Renard, Panda, Capybara) et personnalisez l'application parmi 6 thèmes pastel doux et apaisants.
+
+Rien ne quitte votre téléphone. Une expérience douce et rassurante, conçue pour vous accompagner chaque jour.

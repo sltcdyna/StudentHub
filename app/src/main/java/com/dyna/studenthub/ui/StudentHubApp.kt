@@ -1,22 +1,21 @@
 package com.dyna.studenthub.ui
 
-import androidx.compose.foundation.layout.fillMaxSize
+import android.app.Activity
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.platform.LocalView
-import android.app.Activity
 import androidx.core.view.WindowCompat
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.dyna.studenthub.domain.StudentHubThemeChoice
 import androidx.navigation.compose.rememberNavController
-import com.dyna.studenthub.di.AppContainer
+import com.dyna.studenthub.domain.StudentHubThemeChoice
 import com.dyna.studenthub.navigation.StudentHubNavHost
 import com.dyna.studenthub.ui.screen.LocalCompanionId
 import com.dyna.studenthub.ui.theme.StudentHubTheme
@@ -41,10 +40,9 @@ fun StudentHubApp() {
             isAppearanceLightNavigationBars = selectedTheme != StudentHubThemeChoice.NIGHT
         }
     }
-    remember { AppContainer.repository }
     StudentHubTheme(selectedTheme) {
         CompositionLocalProvider(
-            LocalContentColor provides androidx.compose.material3.MaterialTheme.colorScheme.onBackground,
+            LocalContentColor provides MaterialTheme.colorScheme.onBackground,
             LocalCompanionId provides profileState.companionId,
         ) {
             Box(modifier = Modifier.fillMaxSize()) {

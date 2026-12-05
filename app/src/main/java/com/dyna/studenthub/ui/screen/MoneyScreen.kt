@@ -9,10 +9,19 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.TrendingDown
+import androidx.compose.material.icons.automirrored.rounded.TrendingUp
+import androidx.compose.material.icons.rounded.AccountBalance
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DirectionsBus
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Restaurant
+import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Work
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -170,15 +179,51 @@ private fun TransactionSection(title: String, transactions: List<Transaction>, o
     }
 }
 
+private fun transactionIcon(category: String, type: TransactionType): ImageVector = when (category) {
+    "Logement" -> Icons.Rounded.Home
+    "Transport" -> Icons.Rounded.DirectionsBus
+    "Alimentation" -> Icons.Rounded.Restaurant
+    "Loisirs" -> Icons.Rounded.SportsEsports
+    "Salaire" -> Icons.Rounded.Work
+    "APL / Aides" -> Icons.Rounded.AccountBalance
+    else -> if (type == TransactionType.REVENUE) Icons.AutoMirrored.Rounded.TrendingUp else Icons.AutoMirrored.Rounded.TrendingDown
+}
+
 @Composable private fun TransactionRow(transaction: Transaction, onDelete: () -> Unit) {
     val positive = transaction.type == TransactionType.REVENUE
-    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(40.dp).background(if (positive) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
-            Text(if (positive) "↗" else "↘", color = if (positive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error)
+    val icon = transactionIcon(transaction.category, transaction.type)
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(42.dp)
+                .background(
+                    if (positive) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.tertiaryContainer,
+                    RoundedCornerShape(14.dp),
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = transaction.category,
+                tint = if (positive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.tertiary,
+                modifier = Modifier.size(22.dp),
+            )
         }
-        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) { Text(transaction.label); Text(transaction.category, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        Text("${if (positive) "+" else "-"}${euros(transaction.amountCents)}", color = if (positive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface)
-        IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, contentDescription = "Supprimer ${transaction.label}", tint = MaterialTheme.colorScheme.error) }
+        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+            Text(transaction.label, style = MaterialTheme.typography.bodyLarge)
+            Text(transaction.category, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text(
+            text = "${if (positive) "+" else "-"}${euros(transaction.amountCents)}",
+            color = if (positive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.titleMedium,
+        )
+        IconButton(onClick = onDelete) {
+            Icon(Icons.Rounded.Delete, contentDescription = "Supprimer ${transaction.label}", tint = MaterialTheme.colorScheme.error)
+        }
     }
 }
 

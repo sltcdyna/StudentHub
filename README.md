@@ -73,22 +73,65 @@ L'application respecte l'architecture recommandée par Android (UI -> ViewModel 
 
 ---
 
-## 📁 Structure du Projet
+## 📁 Organisation du Code & Structure des Dossiers
+
+Le code source sous `app/src/main/java/com/dyna/studenthub/` est organisé selon l'architecture recommandée par Android (**MVVM / Clean Architecture**) avec une séparation stricte des responsabilités en français :
 
 ```text
-app/src/main/java/com/dyna/studenthub/
-├── data/
-│   ├── local/            # Entités Room, DAOs, Database, Converters et Repositories locaux
-│   ├── OpenFoodFactsRepository.kt  # Client API Open Food Facts
-│   └── RecipeCatalogLoader.kt      # Chargement du catalogue JSON de recettes
-├── di/                   # Modules Hilt & AppContainer (Injection de dépendances)
-├── domain/               # Logique métier pure & Règles de calcul (Money, Home, Meal, Task, Grocery, etc.)
-├── navigation/           # Bar de navigation & NavHost Jetpack Compose
-├── notification/         # Workers WorkManager pour les rappels de devoirs
-├── ui/
-│   ├── screen/           # Composables pour chaque écran (Home, Money, Studies, Meals, Courses, Profile)
-│   └── theme/            # Thème Material 3 (Couleurs pastel, Typographie, Shapes)
-└── viewmodel/            # ViewModels gérant le StateFlow et le flux de données pour chaque écran
+com/dyna/studenthub/
+├── 💾 data/                     # 1. DONNÉES & PERSISTANCE LOCALE
+│   ├── local/
+│   │   ├── AppDatabase.kt        # Configuration de la base de données Room
+│   │   ├── Daos.kt               # Interfaces d'accès aux tables SQLite (Transaction, Task, Product)
+│   │   ├── Entities.kt           # Classes de données persistées dans la base
+│   │   ├── Converters.kt         # Convertisseurs de types pour Room
+│   │   └── Repositories.kt       # Accès réactif Flow aux données locales
+│   ├── OpenFoodFactsRepository.kt# Client pour la recherche de produits Open Food Facts
+│   └── RecipeCatalogLoader.kt   # Chargement du catalogue initial de recettes JSON
+│
+├── 🧠 domain/                   # 2. LOGIQUE MÉTIER & RÈGLES DE CALCUL (Pure Kotlin)
+│   ├── Money.kt                  # Calculs financiers (Solde disponible, budget hebdomadaire)
+│   ├── HomeCalculations.kt       # Calculs d'accueil (Humeur du compagnon, alertes 80 %)
+│   ├── GroceryCalculations.kt    # Estimation du panier et conversion en dépense Alimentation
+│   ├── MealCalculations.kt       # Coût par portion et filtres de recettes
+│   ├── TaskCalculations.kt       # Filtres d'échéances et conversion de dates
+│   ├── ProfilePreferences.kt     # Clés de stockage DataStore (Mascotte, prénom, plafonds)
+│   ├── ProfileValidation.kt      # Validation des montants et saisies utilisateur
+│   ├── RecommendationEngine.kt   # Moteur de recommandation intelligente de repas
+│   └── StudentHubDestination.kt  # Définition des destinations de navigation
+│
+├── 🎨 ui/                       # 3. INTERFACE UTILISATEUR (Jetpack Compose & Material 3)
+│   ├── screen/
+│   │   ├── HomeScreen.kt         # Écran d'accueil (Tableau de bord & Raccourcis)
+│   │   ├── MoneyScreen.kt        # Écran de gestion du budget & Graphiques de répartition
+│   │   ├── StudiesScreen.kt      # Écran de suivi des devoirs et examens
+│   │   ├── MealsScreen.kt        # Écran des recettes et choix de plats
+│   │   ├── CoursesScreen.kt      # Écran des courses & Scanner de code-barres CameraX
+│   │   ├── ProfileScreen.kt      # Écran de profil, choix de compagnon et thèmes pastel
+│   │   ├── CompanionView.kt      # Composable d'animation et bulle du compagnon
+│   │   ├── EmptyState.kt         # Composables d'état vide personnalisé avec mascotte
+│   │   └── ThemeTextButton.kt    # Composant d'action au contraste adapté
+│   └── theme/
+│       └── Theme.kt              # Palettes de couleurs pastel Material 3 & Mode Nuit
+│
+├── ⚡ viewmodel/                # 4. GESTION DE L'ÉTAT D'ÉCRAN (MVVM StateFlow)
+│   ├── HomeViewModel.kt          # État réactif du tableau de bord et du compagnon
+│   ├── MoneyViewModel.kt         # État réactif des finances et transactions
+│   ├── StudiesViewModel.kt       # État réactif des tâches et des rappels
+│   ├── MealsViewModel.kt         # État réactif des recettes et suggestions
+│   ├── CoursesViewModel.kt       # État réactif de la liste de courses et scanner
+│   └── ProfileViewModel.kt       # État réactif des préférences, compagnon et thèmes
+│
+├── 🧩 di/                       # 5. INJECTION DE DÉPENDANCES (Hilt)
+│   ├── DatabaseModule.kt         # Injection des DAOs et de la base Room
+│   └── PreferencesModule.kt      # Injection de l'instance DataStore Preferences
+│
+├── 🧭 navigation/               # 6. NAVIGATION ET BARRE D'ONGLETS
+│   ├── StudentHubNavHost.kt      # Conteneur de navigation Jetpack Compose
+│   └── StudentHubBottomBar.kt   # Barre de navigation inférieure Material 3
+│
+└── 🔔 notification/             # 7. NOTIFICATIONS & RAPPELS SYSTÈME
+    └── TaskReminderWorker.kt     # Planification des rappels locaux la veille des devoirs (WorkManager)
 ```
 
 ---
@@ -124,7 +167,7 @@ Depuis la racine du projet :
   ./gradlew assembleDebug
   ```
 
-- **Lancer tous les tests unitaires** :
+- **Lancer tous les 32 tests unitaires** :
   ```bash
   ./gradlew test
   ```
@@ -133,6 +176,14 @@ Depuis la racine du projet :
   ```bash
   ./gradlew connectedCheck
   ```
+
+---
+
+## 📑 Documents & Livrables Évaluation Projet
+
+- 🤖 **Journal Développement IA & Bilan Réflexif** : [`AI_LOG.md`](file:///home/dbezzaou/AndroidStudioProjects/StudentHub2/AI_LOG.md)
+- 📌 **Directives Agent IA** : [`AGENTS.md`](file:///home/dbezzaou/AndroidStudioProjects/StudentHub2/AGENTS.md)
+- 🛍️ **Dossier Store Listing (Play Store)** : [`store/`](file:///home/dbezzaou/AndroidStudioProjects/StudentHub2/store/) (Titre, descriptions <= 80 car., icône 512×512, captures)
 
 ---
 
