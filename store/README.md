@@ -1,4 +1,4 @@
-# 📦 Store Listing Assets — StudentHub
+# Store Listing Assets — StudentHub
 
 Ce dossier contient les éléments requis pour la publication et l'évaluation du store listing de **StudentHub** :
 

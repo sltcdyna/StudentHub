@@ -1,4 +1,4 @@
-# 🖥️ Présentation Beamer du Projet — StudentHub
+# Présentation Beamer du Projet — StudentHub
 
 Ce dossier contient les diapositives officielles de présentation du projet Android **StudentHub** :
 

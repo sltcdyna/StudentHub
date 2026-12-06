@@ -1,10 +1,10 @@
-# 📖 Guide de Navigation & Évaluation du Code — StudentHub
+# Guide de Navigation et d'Évaluation du Code — StudentHub
 
 Ce document est conçu pour permettre à l'enseignant d'évaluer rapidement et facilement la structure, l'architecture et les livrables du projet **StudentHub**.
 
 ---
 
-## 🗺️ Sommaire Rapide du Code par Fonctionnalité
+## Sommaire Rapide du Code par Fonctionnalité
 
 ### 1. Interface Utilisateur & Écrans Compose
 - **Tableau de Bord (Accueil)** : [`HomeScreen.kt`](app/src/main/java/com/dyna/studenthub/ui/screen/HomeScreen.kt)
