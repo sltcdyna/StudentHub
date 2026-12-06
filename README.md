@@ -264,7 +264,7 @@ Depuis la racine du projet :
 
 ## Livrables pour l'évaluation
 
-- **Slides de la présentation en PDF** : `slides.pdf` (ou `StudentHub_presentation_beamer.pdf`)
+- **Slides de la présentation en PDF** : `slides.pdf`
 - **Directives de l'agent IA** : `AGENTS.md` et `.github/copilot-instructions.md`
 - **Journal de développement IA et bilan réflexif** : `AI_LOG.md`
 - **Dossier de présentation pour le store** : `store/`
