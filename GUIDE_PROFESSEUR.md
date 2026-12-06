@@ -47,7 +47,7 @@ Ce document est conçu pour permettre à l'enseignant d'évaluer rapidement et f
 Toutes les règles de calcul métier sont vérifiées dans [`app/src/test/java/com/dyna/studenthub/`](app/src/test/java/com/dyna/studenthub/).
 
 ### 7. Livrables d'Évaluation Exigés par le Sujet
-- **Slides de la Présentation (Beamer PDF)** : [`slides.pdf`](slides.pdf)
+- **Slides de la Présentation (Beamer PDF)** : Dossier [`presentation/`](presentation/) ([`presentation/slides.pdf`](presentation/slides.pdf))
 - **Journal Développement IA & Bilan** : [`AI_LOG.md`](AI_LOG.md)
 - **Consignes Agent IA** : [`AGENTS.md`](AGENTS.md)
 - **Fichiers Store Listing** : Dossier [`store/`](store/) (`title.txt`, `short_description.txt`, `full_description.txt`, `icon.png`)

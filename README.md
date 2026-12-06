@@ -187,6 +187,10 @@ StudentHub/                          # RACINE DU PROJET GITHUB
 │   │       └── TaskCalculationsTest.kt
 │   └── build.gradle.kts             # Configuration Gradle du module app
 │
+├── presentation/                     # SLIDES DE LA PRÉSENTATION BEAMER PDF
+│   ├── README.md                     # Documentation de la présentation
+│   └── slides.pdf                    # Présentation Beamer officielle (3 slides)
+│
 ├── store/                            # LIVRABLES DU STORE LISTING PLAY STORE
 │   ├── full_description.txt          # Description complète du produit
 │   ├── icon.png                      # Icône officielle de l'application (512x512 px)
@@ -264,7 +268,7 @@ Depuis la racine du projet :
 
 ## Livrables pour l'évaluation
 
-- **Slides de la présentation en PDF** : `slides.pdf`
+- **Slides de la présentation en PDF** : Dossier `presentation/` (`presentation/slides.pdf`)
 - **Directives de l'agent IA** : `AGENTS.md` et `.github/copilot-instructions.md`
 - **Journal de développement IA et bilan réflexif** : `AI_LOG.md`
 - **Dossier de présentation pour le store** : `store/`
