@@ -1,6 +1,7 @@
-package com.dyna.studenthub
+package com.dyna.studenthub.di
 
 import android.app.Application
+import com.dyna.studenthub.data.RecipeCatalogLoader
 import com.dyna.studenthub.data.local.AppDatabase
 import com.dyna.studenthub.data.local.Metadata
 import com.dyna.studenthub.data.local.Product
@@ -10,7 +11,6 @@ import com.dyna.studenthub.data.local.Transaction
 import com.dyna.studenthub.data.local.TransactionType
 import com.dyna.studenthub.data.local.Task
 import com.dyna.studenthub.data.local.TaskType
-import com.dyna.studenthub.data.RecipeCatalogLoader
 import dagger.hilt.android.HiltAndroidApp
 import java.util.concurrent.Executors
 import javax.inject.Inject

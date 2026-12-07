@@ -1,10 +1,10 @@
-# 🤖 AI Development Log & Bilan Réflexif — StudentHub
+# AI Development Log et Bilan Réflexif — StudentHub
 
 Ce document retrace le journal de développement assisté par IA pour l'application **StudentHub**, conformément aux exigences du projet Android final.
 
 ---
 
-## 📅 Journal des Séances de Développement
+## Journal des Séances de Développement
 
 ### Séance 1 — 12 Novembre 2026 : Architecture de base, Room Database & DataStore
 - **Outil et modèle utilisés** : Android Studio Agent / Claude 3.5 Sonnet.
@@ -28,7 +28,7 @@ Ce document retrace le journal de développement assisté par IA pour l'applicat
 - **Prompts clés** :
   > *"Implémente un scanner de code-barres avec CameraX et ML Kit vision dans CoursesScreen, avec gestion gracieuse du refus de permission."*  
   > *"Crée TaskReminderWorker avec WorkManager pour programmer une notification la veille de l'échéance d'un devoir."*
-- **Ce qui a été accepté / modified / rejeté** :
+- **Ce qui a été accepté / modifié / rejeté** :
   - **Accepté** : Le pipeline d'analyse CameraX avec ML Kit et le worker WorkManager.
   - **Modifié** : Ajout d'une protection contre le déclenchement en boucle du scanner en stockant l'horodatage du dernier scan (`lastScanAt`).
   - **Rejeté** : La tentative de l'IA de rendre l'application dépendante d'une API externe obligatoire sans fallback local.
@@ -53,21 +53,21 @@ Ce document retrace le journal de développement assisté par IA pour l'applicat
 
 ---
 
-## 🧠 Bilan Réflexif sur le Développement Assisté par IA
+## Bilan Réflexif sur le Développement Assisté par IA
 
 L'utilisation d'agents d'intelligence artificielle au cours du développement de **StudentHub** a constitué une expérience d'ingénierie particulièrement enrichissante. Elle a permis de mesurer précisément les apports et les limites de ces outils dans le cadre d'un projet Android moderne.
 
-### ⚡ Gain de temps majeur
+### Gain de temps majeur
 L'IA a été un accélérateur considérable sur le code répétitif (*boilerplate code*) et la mise en place d'architectures standards :
 1. **Implémentation des DAOs et entités Room** : La conversion entre modèles de données et tables SQLite a été réalisée en quelques secondes.
 2. **Création des interfaces Jetpack Compose** : La mise en page initiale des formulaires, cartes et listes a été considérablement accélérée.
 3. **Rédaction des tests unitaires** : La génération des tests pour les règles métier (`MoneyCalculations`, `HomeCalculations`, `GroceryCalculations`) a permis d'obtenir rapidement une couverture de 32 tests unitaires passants.
 
-### ⚠️ Pièges & Hallucinations observés
+### Pièges et hallucinations observés
 Malgré ces gains de temps, l'agent IA nécessite une vigilance permanente et des directives claires :
-- **Perte de contexte sur la précision monétaire** : L'IA proposait régulièrement d'utiliser des types `Float` ou `Double` pour manipuler l'argent, risquant d'introduire des erreurs d'arrondi. Il a fallu lui imposer strictly les types `Long` en centimes.
+- **Perte de contexte sur la précision monétaire** : L'IA proposait régulièrement d'utiliser des types `Float` ou `Double` pour manipuler l'argent, risquant d'introduire des erreurs d'arrondi. Il a fallu lui imposer strictement les types `Long` en centimes.
 - **Gestion imparfaite des cycles de vie** : Sur CameraX et WorkManager, les premiers extraits de code générés par l'IA manquaient de nettoyage approprié des ressources (`DisposableEffect`, annulation des coroutines), ce qui aurait provoqué des fuites de mémoire.
 - **Homogénéité visuelle en mode sombre** : L'IA avait tendance à réutiliser une couleur de conteneur unique pour le mode Nuit, rendant toutes les cartes identiques. Un ajustement manuel des conteneurs pastel sombres a été nécessaire.
 
-### 🔮 Ce que je ferai différemment
+### Ce que je ferai différemment
 Pour un futur projet, j'imposerais dès le départ un fichier de directives encore plus strict (`AGENTS.md`) intégrant des contraintes sur le contraste des couleurs et la gestion du lifecycle. Je systématiserais également les tests Compose UI en parallèle de la génération d'écrans pour détecter les régressions visuelles au plus tôt.

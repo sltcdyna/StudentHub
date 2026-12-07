@@ -1,9 +1,9 @@
-# 📦 Store Listing Assets — StudentHub
+# Store Listing Assets — StudentHub
 
-Ce dossier contient les éléments requis pour la publication et l'évaluation du store listing de **StudentHub** :
+Ce dossier contient tous les éléments requis pour la publication et l'évaluation du Store Listing de **StudentHub** :
 
 - `title.txt` : Titre officiel de l'application.
-- `short_description.txt` : Description courte (77 caractères, respecte la limite imposée de 80 caractères).
+- `short_description.txt` : Description courte (77 caractères, respecte strictement la limite imposée de 80 caractères).
 - `full_description.txt` : Description complète détaillant toutes les fonctionnalités.
-- `icon.png` / `ic_launcher-playstore.png` : Icône de l'application au format 512 × 512 px.
-- `screenshots/` : Captures d'écran réelles de l'application (Tableau de bord, Finances, Repas, Compagnon & Thèmes).
+- `icon.png` : Icône de l'application au format Play Store 512 × 512 px.
+- `screenshots/` : Dossier contenant 14 captures d'écran réelles de l'application (`screenshot_01.jpeg` à `screenshot_14.jpeg`) couvrant tous les écrans, fonctionnalités, mascottes et thèmes Material 3.

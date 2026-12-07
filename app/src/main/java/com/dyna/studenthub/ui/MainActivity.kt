@@ -1,9 +1,8 @@
-package com.dyna.studenthub
+package com.dyna.studenthub.ui
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import com.dyna.studenthub.ui.StudentHubApp
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
